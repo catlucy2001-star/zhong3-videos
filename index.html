@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>忠恕學院中級部三年級｜115年上課錄影查詢</title>
+  <style>
+    :root {
+      --primary: #92400e;
+      --primary-dark: #78350f;
+      --primary-soft: #fef3c7;
+      --accent: #b45309;
+      --accent-hover: #78350f;
+      --warn-bg: #fee2e2;
+      --warn-text: #991b1b;
+      --bg: #fffbeb;
+      --card: #ffffff;
+      --border: #fde68a;
+      --text: #1c1917;
+      --muted: #57534e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .header-box {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 12px;
+    }
+    .header-sub {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+    .header-box h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      line-height: 1.35;
+    }
+    .header-box p {
+      margin: 0;
+      font-size: 16px;
+      color: #fef3c7;
+      line-height: 1.5;
+    }
+
+    .warn-banner {
+      background-color: var(--warn-bg);
+      border: 2px solid #fca5a5;
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .search-card {
+      background-color: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .search-label {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    input[type="text"] {
+      flex: 1;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2.5px solid #f59e0b;
+      background-color: #ffffff;
+      color: var(--text);
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .clear-btn {
+      background-color: #f5f5f4;
+      color: var(--text);
+      border: 2px solid #d6d3d1;
+      border-radius: 14px;
+      padding: 0 16px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .quick-label {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .quick-pill {
+      background-color: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1.5px solid #fcd34d;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .quick-pill.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding: 0 4px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .reload-btn {
+      background-color: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid #fcd34d;
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .video-card {
+      background-color: var(--card);
+      border: 2px solid #fde68a;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .video-title {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .video-note {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #92400e;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      line-height: 1.45;
+    }
+    .open-link {
+      display: block;
+      text-align: center;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 900;
+      padding: 14px;
+      border-radius: 14px;
+      margin-top: 4px;
+    }
+    .open-link:hover {
+      background-color: var(--accent-hover);
+    }
+    .empty-box {
+      background-color: #ffffff;
+      border: 2px dashed #fcd34d;
+      border-radius: 18px;
+      padding: 32px 16px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--warn-text);
+      margin-top: 20px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header-box">
+      <div class="header-sub">忠恕學院中級部三年級</div>
+      <h1>115年上課錄影查詢</h1>
+      <p>點選下方課程品名按鈕，或輸入日期、品名，即可直接開啟影片</p>
+    </div>
+
+    <div class="warn-banner">※ 僅供中三學員複習使用，請勿外傳 ※</div>
+
+    <div class="search-card">
+      <label class="search-label" for="searchInput">搜尋日期或課程名稱</label>
+      <div class="search-row">
+        <input id="searchInput" type="text" placeholder="例如：11/15、般若、機緣" autocomplete="off" />
+        <button type="button" id="clearBtn" class="clear-btn">清除</button>
+      </div>
+
+      <div class="quick-label">快速點選課程分類（不用打字）：</div>
+      <div id="quickPills" class="quick-pills"></div>
+    </div>
+
+    <div class="status-bar">
+      <span id="statusText">正在載入上課錄影清單...</span>
+      <button type="button" id="reloadBtn" class="reload-btn">重新整理清單</button>
+    </div>
+
+    <div id="videoList" class="video-list"></div>
+
+    <div class="footer-note">※ 僅供中三使用，請勿外傳 ※</div>
+  </div>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxYyJ101oinyHHbi-Aa04cwGYD0hCWX3Cs6uRKGuHr_cQzpHRsubBl2bjaEjTSAecbSDBSCEr0EGaq/pub?output=csv";
+
+    const QUICK_TOPICS = ["全部", "付囑品", "護法品", "頓漸品", "機緣品", "懺悔品", "定慧品", "疑問品", "般若品", "行由品", "問題對應"];
+
+    let allVideos = [];
+    let selectedTopic = "全部";
+
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const quickPills = document.getElementById("quickPills");
+    const statusText = document.getElementById("statusText");
+    const reloadBtn = document.getElementById("reloadBtn");
+    const videoList = document.getElementById("videoList");
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], field = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { field += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { field += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === ",") { row.push(field); field = ""; }
+          else if (ch === "\r" && next === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; }
+          else if (ch === "\n" || ch === "\r") { row.push(field); rows.push(row); row = []; field = ""; }
+          else { field += ch; }
+        }
+      }
+      if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    function renderQuickPills() {
+      quickPills.innerHTML = "";
+      QUICK_TOPICS.forEach(topic => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `quick-pill ${selectedTopic === topic ? "active" : ""}`;
+        btn.textContent = topic;
+        btn.addEventListener("click", () => {
+          selectedTopic = topic;
+          if (topic === "全部") {
+            searchInput.value = "";
+          }
+          renderQuickPills();
+          renderVideos();
+        });
+        quickPills.appendChild(btn);
+      });
+    }
+
+    function renderVideos() {
+      const kw = (searchInput.value || "").trim().toLowerCase();
+
+      const filtered = allVideos.filter(v => {
+        const searchable = `${v.category} ${v.name} ${v.keywords} ${v.desc}`.toLowerCase();
+        const matchTopic = selectedTopic === "全部" || searchable.includes(selectedTopic.toLowerCase());
+        const matchKw = !kw || searchable.includes(kw);
+        return matchTopic && matchKw;
+      });
+
+      statusText.textContent = `共找到 ${filtered.length} 堂課程（總計 ${allVideos.length} 堂）`;
+      videoList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        videoList.innerHTML = `<div class="empty-box">找不到符合的課程錄影。<br>請按「清除」或點選上方「全部」查看所有課程。</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "video-card";
+
+        const noteHtml = item.desc
+          ? `<div class="video-note">提醒：${item.desc}</div>`
+          : "";
+
+        card.innerHTML = `
+          <div class="video-title">${item.name}</div>
+          ${noteHtml}
+          <a class="open-link" href="${item.url}" target="_blank" rel="noopener noreferrer">點此觀看上課錄影 ▶</a>
+        `;
+
+        videoList.appendChild(card);
+      });
+    }
+
+    async function loadVideos() {
+      reloadBtn.disabled = true;
+      reloadBtn.textContent = "載入中...";
+      try {
+        const res = await fetch(`${CSV_URL}&t=${Date.now()}`);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        allVideos = rows.slice(1)
+          .filter(r => (r[1] && r[1].trim()) || (r[4] && r[4].trim()))
+          .map(r => ({
+            category: (r[0] || "中三錄影").trim(),
+            name: (r[1] || "未命名課程").trim(),
+            keywords: (r[2] || "").trim(),
+            desc: (r[3] || "").trim(),
+            url: (r[4] || "#").trim()
+          }));
+
+        renderQuickPills();
+        renderVideos();
+      } catch (err) {
+        statusText.textContent = "載入失敗，請按「重新整理清單」再試一次";
+      } finally {
+        reloadBtn.disabled = false;
+        reloadBtn.textContent = "重新整理清單";
+      }
+    }
+
+    searchInput.addEventListener("input", () => {
+      if (searchInput.value.trim() !== "") {
+        selectedTopic = "全部";
+        renderQuickPills();
+      }
+      renderVideos();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      selectedTopic = "全部";
+      renderQuickPills();
+      renderVideos();
+    });
+
+    reloadBtn.addEventListener("click", loadVideos);
+
+    renderQuickPills();
+    loadVideos();
+  </script>
+</body>
+</html>
